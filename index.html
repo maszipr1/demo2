@@ -1,0 +1,3961 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maelle — Pastelería de Autor</title>
+  <meta name="description" content="Maelle Pastelería de Autor, fundada por Malena Directter (UTHGRA). Tortas personalizadas, desayunos, mini tortas, Sin TACC, sin harina, proteicas, cheesecakes y cookies con entrega en CABA y GBA." />
+  <meta name="theme-color" content="#561318" />
+  <meta property="og:title" content="Maelle — Pastelería de Autor" />
+  <meta property="og:description" content="Pastelería artesanal de autor en Buenos Aires. Pedidos con 24 hs de anticipación en CABA y GBA." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23561318'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23C89D54' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='28' fill='%23F7E6D3'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --borgona: #561318;
+      --borgona-deep: #3d0c10;
+      --borgona-soft: #6e1c23;
+      --crema: #F7E6D3;
+      --crema-light: #FCF4EB;
+      --crema-dark: #EAD1B5;
+      --dorado: #C89D54;
+      --dorado-soft: #DFBE82;
+      --dorado-pale: rgba(200, 157, 84, 0.16);
+      --frame-border: #e5e7eb;
+      --ink: #241012;
+      --ink-muted: #69494C;
+      --white: #FFFFFF;
+      --success: #216e4e;
+      --danger: #9e1b24;
+      --radius-hero: 32px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --shadow-soft: 0 12px 32px rgba(86, 19, 24, 0.08);
+      --shadow-card: 0 18px 42px rgba(61, 12, 16, 0.12);
+      --shadow-drawer: -12px 0 48px rgba(36, 16, 18, 0.25);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --transition: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--crema-light);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--dorado);
+      outline-offset: 2px;
+    }
+
+    /* ================= HERO FRAME ================= */
+    .page-shell {
+      padding: 16px;
+      background-color: var(--frame-border);
+    }
+
+    .hero-frame {
+      position: relative;
+      max-width: 1400px;
+      margin: 0 auto;
+      min-height: calc(100vh - 32px);
+      max-height: 920px;
+      border-radius: var(--radius-hero);
+      background: var(--borgona);
+      border: 1px solid rgba(200, 157, 84, 0.35);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 24px 64px rgba(36, 16, 18, 0.22);
+      color: var(--crema);
+    }
+
+    /* subtle vignette for depth on single burgundy color */
+    .hero-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 42%, rgba(200, 157, 84, 0.09) 0%, rgba(86, 19, 24, 0) 56%, rgba(45, 7, 10, 0.42) 100%);
+      z-index: 1;
+    }
+
+    #heroStarsCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ================= TOP NAVIGATION ================= */
+    .top-nav {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 32px;
+      transition: background var(--transition), backdrop-filter var(--transition), border-color var(--transition);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      color: var(--crema);
+    }
+
+    .brand-logo-wrap {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-wordmark strong {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--crema);
+    }
+
+    .brand-wordmark span {
+      font-size: 10px;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+      color: var(--dorado-soft);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(61, 12, 16, 0.42);
+      border: 1px solid rgba(200, 157, 84, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .nav-links a {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: rgba(247, 230, 211, 0.9);
+      transition: color var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--dorado-soft);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-cart-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--crema);
+      color: var(--borgona);
+      border: 1px solid var(--dorado);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-cart-nav:hover {
+      background: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .cart-badge {
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--borgona);
+      color: var(--crema);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 180ms ease;
+    }
+
+    .cart-badge.bump {
+      transform: scale(1.24);
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(200, 157, 84, 0.45);
+      background: rgba(61, 12, 16, 0.55);
+      color: var(--crema);
+      cursor: pointer;
+    }
+
+    /* Sticky floating mini-bar once scrolled past hero */
+    .sticky-bar {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translate(-50%, -140%);
+      width: min(calc(100% - 24px), 1080px);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 16px 10px 20px;
+      border-radius: 999px;
+      background: rgba(86, 19, 24, 0.94);
+      border: 1px solid rgba(200, 157, 84, 0.4);
+      box-shadow: 0 14px 36px rgba(36, 16, 18, 0.25);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--crema);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sticky-bar.visible {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sticky-bar-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .sticky-bar-links a:hover {
+      color: var(--dorado-soft);
+    }
+
+    /* ================= HERO CENTER & BOTTOM CONTENT ================= */
+    .hero-emblem-stage {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px 8px;
+    }
+
+    .hero-crest-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      animation: floatCrest 6s ease-in-out infinite;
+    }
+
+    @keyframes floatCrest {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .hero-crest-svg {
+      width: 144px;
+      height: 144px;
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.32));
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(200, 157, 84, 0.45);
+      background: rgba(61, 12, 16, 0.45);
+      color: var(--dorado-soft);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .hero-bottom {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 28px 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 58px;
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: var(--crema);
+    }
+
+    .hero-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--dorado-soft);
+      letter-spacing: -0.01em;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      max-width: 580px;
+      font-size: 16.5px;
+      color: rgba(247, 230, 211, 0.86);
+      line-height: 1.6;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform var(--transition), background var(--transition), box-shadow var(--transition), border-color var(--transition), color var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-primary-gold {
+      background: var(--dorado);
+      color: var(--borgona-deep);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-primary-gold:hover {
+      background: var(--dorado-soft);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-cream {
+      background: rgba(247, 230, 211, 0.08);
+      color: var(--crema);
+      border-color: rgba(247, 230, 211, 0.45);
+    }
+
+    .btn-outline-cream:hover {
+      background: rgba(247, 230, 211, 0.16);
+      border-color: var(--crema);
+      transform: translateY(-2px);
+    }
+
+    .btn-borgona {
+      background: var(--borgona);
+      color: var(--crema);
+      border-color: var(--borgona);
+    }
+
+    .btn-borgona:hover {
+      background: var(--borgona-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(86, 19, 24, 0.22);
+    }
+
+    .btn-outline-borgona {
+      background: transparent;
+      color: var(--borgona);
+      border-color: rgba(86, 19, 24, 0.35);
+    }
+
+    .btn-outline-borgona:hover {
+      background: var(--borgona);
+      color: var(--crema);
+      border-color: var(--borgona);
+    }
+
+    /* ================= GENERAL SECTIONS ================= */
+    .section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 84px 24px;
+    }
+
+    .section-band-cream {
+      background-color: var(--crema);
+      border-top: 1px solid rgba(200, 157, 84, 0.25);
+      border-bottom: 1px solid rgba(200, 157, 84, 0.25);
+    }
+
+    .section-band-burgundy {
+      background: var(--borgona);
+      color: var(--crema);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.65;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-family: var(--font-sans);
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--borgona);
+    }
+
+    .section-band-burgundy .section-title {
+      color: var(--crema);
+    }
+
+    .section-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--dorado);
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 16px;
+      color: var(--ink-muted);
+    }
+
+    .section-band-burgundy .section-desc {
+      color: rgba(247, 230, 211, 0.82);
+    }
+
+    /* Highlights strip */
+    .trust-strip {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .trust-item {
+      background: var(--white);
+      border: 1px solid rgba(200, 157, 84, 0.3);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .trust-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--crema);
+      color: var(--borgona);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .trust-item h3 {
+      margin: 0 0 2px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--borgona);
+    }
+
+    .trust-item p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    /* ================= CATALOG ================= */
+    .catalog-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .catalog-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 400px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px 11px 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(86, 19, 24, 0.22);
+      background: var(--white);
+      font-size: 14px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--dorado);
+      box-shadow: 0 0 0 3px rgba(200, 157, 84, 0.2);
+    }
+
+    .catalog-count {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(86, 19, 24, 0.2);
+      background: var(--white);
+      color: var(--borgona);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition), border-color var(--transition), transform 180ms ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--dorado);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn.active {
+      background: var(--borgona);
+      color: var(--crema);
+      border-color: var(--borgona);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(200, 157, 84, 0.28);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-card);
+      border-color: var(--dorado);
+    }
+
+    .product-visual {
+      position: relative;
+      height: 184px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(200, 157, 84, 0.2);
+    }
+
+    .product-visual-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--borgona);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid rgba(200, 157, 84, 0.4);
+    }
+
+    .product-visual-tag {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--borgona);
+      color: var(--crema);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .product-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .product-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--borgona);
+      line-height: 1.25;
+    }
+
+    .product-desc {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--ink-muted);
+      flex: 1;
+    }
+
+    .product-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      margin-top: 4px;
+      border-top: 1px dashed rgba(200, 157, 84, 0.4);
+    }
+
+    .product-price {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--borgona);
+      letter-spacing: -0.01em;
+    }
+
+    .btn-add {
+      padding: 10px 16px;
+      font-size: 13.5px;
+      border-radius: 999px;
+      background: var(--borgona);
+      color: var(--crema);
+      border: 1px solid var(--borgona);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background var(--transition), transform 180ms ease;
+    }
+
+    .btn-add:hover {
+      background: var(--borgona-deep);
+      transform: translateY(-1px);
+    }
+
+    .empty-catalog {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px dashed rgba(200, 157, 84, 0.6);
+      color: var(--ink-muted);
+    }
+
+    /* ================= EVENTOS ================= */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .events-card {
+      background: var(--white);
+      border-radius: var(--radius-hero);
+      padding: 36px;
+      border: 1px solid rgba(200, 157, 84, 0.4);
+      box-shadow: var(--shadow-card);
+    }
+
+    .events-list {
+      list-style: none;
+      margin: 24px 0 28px;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .events-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .check-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--crema);
+      color: var(--borgona);
+      border: 1px solid var(--dorado);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .events-gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .event-tile {
+      background: var(--borgona);
+      color: var(--crema);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 1px solid rgba(200, 157, 84, 0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 170px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .event-tile.light {
+      background: var(--crema-light);
+      color: var(--borgona);
+    }
+
+    .event-tile h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .event-tile p {
+      margin: 0;
+      font-size: 13.5px;
+      opacity: 0.88;
+    }
+
+    /* ================= MAELLE EMPRESAS ================= */
+    .corp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .corp-benefits {
+      display: grid;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .corp-benefit {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(247, 230, 211, 0.08);
+      border: 1px solid rgba(200, 157, 84, 0.35);
+    }
+
+    .corp-benefit h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      color: var(--dorado-soft);
+    }
+
+    .corp-benefit p {
+      margin: 0;
+      font-size: 14px;
+      color: rgba(247, 230, 211, 0.84);
+    }
+
+    .corp-email-box {
+      margin-top: 24px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: var(--borgona-deep);
+      border: 1px solid rgba(200, 157, 84, 0.45);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .corp-email-box span {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--crema);
+      word-break: break-all;
+    }
+
+    .corp-form-card {
+      background: var(--crema-light);
+      color: var(--ink);
+      border-radius: var(--radius-hero);
+      padding: 34px;
+      border: 1px solid var(--dorado);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.25);
+    }
+
+    .corp-form-card h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      color: var(--borgona);
+    }
+
+    .corp-form-card > p {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* ================= FORMS ================= */
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--borgona);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(86, 19, 24, 0.24);
+      background: var(--white);
+      font-size: 14px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .field textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--dorado);
+      box-shadow: 0 0 0 3px rgba(200, 157, 84, 0.22);
+    }
+
+    .field-error {
+      font-size: 12px;
+      color: var(--danger);
+      display: none;
+    }
+
+    .field.invalid input,
+    .field.invalid select,
+    .field.invalid textarea {
+      border-color: var(--danger);
+      background: #fff5f5;
+    }
+
+    .field.invalid .field-error {
+      display: block;
+    }
+
+    /* ================= NOSOTROS ================= */
+    .about-card {
+      background: var(--white);
+      border-radius: var(--radius-hero);
+      border: 1px solid rgba(200, 157, 84, 0.35);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+
+    .about-visual {
+      background: var(--borgona);
+      color: var(--crema);
+      padding: 46px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 18px;
+      position: relative;
+    }
+
+    .about-visual::after {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(200, 157, 84, 0.45);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .about-copy {
+      padding: 48px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .about-copy p {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--ink-muted);
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(200, 157, 84, 0.35);
+    }
+
+    .about-stats strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      color: var(--borgona);
+      line-height: 1.1;
+    }
+
+    .about-stats span {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: var(--borgona-deep);
+      color: rgba(247, 230, 211, 0.86);
+      padding: 64px 24px 36px;
+      border-top: 2px solid var(--dorado);
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1.1fr;
+      gap: 36px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(200, 157, 84, 0.28);
+    }
+
+    .footer-col h4 {
+      margin: 0 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--dorado-soft);
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+      font-size: 14px;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--dorado-soft);
+    }
+
+    .footer-link-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      font-size: 14px;
+      color: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .btn-arrepentimiento {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--dorado);
+      background: transparent;
+      color: var(--crema);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .btn-arrepentimiento:hover {
+      background: var(--dorado);
+      color: var(--borgona-deep);
+    }
+
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 24px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 12.5px;
+      color: rgba(247, 230, 211, 0.7);
+    }
+
+    .footer-legal-note {
+      max-width: 680px;
+      line-height: 1.5;
+    }
+
+    .footer-legal-note a {
+      text-decoration: underline;
+      color: var(--dorado-soft);
+    }
+
+    /* ================= MOBILE NAV DRAWER ================= */
+    .mobile-menu-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(36, 16, 18, 0.65);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+
+    .mobile-menu-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(320px, 86vw);
+      height: 100%;
+      background: var(--borgona);
+      color: var(--crema);
+      border-left: 1px solid var(--dorado);
+      padding: 24px;
+      z-index: 95;
+      transform: translateX(100%);
+      transition: transform var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    .mobile-menu-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+      font-size: 17px;
+      font-family: var(--font-serif);
+    }
+
+    /* ================= CART DRAWER ================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(36, 16, 18, 0.6);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(490px, 100vw);
+      height: 100%;
+      background: var(--crema-light);
+      color: var(--ink);
+      z-index: 110;
+      transform: translateX(100%);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-drawer);
+      border-left: 2px solid var(--dorado);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 20px 24px;
+      background: var(--borgona);
+      color: var(--crema);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--dorado);
+      flex-shrink: 0;
+    }
+
+    .drawer-header h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .icon-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 230, 211, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--crema);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .icon-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 56px 20px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cart-block {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(200, 157, 84, 0.32);
+      padding: 16px 18px;
+    }
+
+    .cart-block-title {
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--borgona);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cart-items-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(200, 157, 84, 0.2);
+    }
+
+    .cart-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .cart-item-title {
+      margin: 0;
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--borgona);
+    }
+
+    .cart-item-price {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(86, 19, 24, 0.2);
+      border-radius: 999px;
+      padding: 3px;
+      background: var(--crema-light);
+      align-self: center;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--white);
+      color: var(--borgona);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:hover {
+      background: var(--borgona);
+      color: var(--crema);
+    }
+
+    .qty-val {
+      min-width: 20px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    /* Real-time Calendar */
+    .cal-live-clock {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .cal-month-label {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--borgona);
+      text-transform: capitalize;
+    }
+
+    .cal-nav-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(86, 19, 24, 0.2);
+      background: var(--crema-light);
+      color: var(--borgona);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .cal-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .cal-weekdays,
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+
+    .cal-weekdays span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding-bottom: 4px;
+    }
+
+    .cal-day {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .cal-day:hover:not(:disabled) {
+      background: var(--crema);
+      border-color: var(--dorado);
+    }
+
+    .cal-day.selected {
+      background: var(--borgona);
+      color: var(--crema);
+      font-weight: 700;
+    }
+
+    .cal-day:disabled {
+      color: #c2b2b3;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .cal-day.empty {
+      pointer-events: none;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .slot-chip {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(86, 19, 24, 0.22);
+      background: var(--crema-light);
+      color: var(--borgona);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .slot-chip:hover:not(:disabled) {
+      border-color: var(--dorado);
+    }
+
+    .slot-chip.selected {
+      background: var(--borgona);
+      color: var(--crema);
+      border-color: var(--borgona);
+    }
+
+    .slot-chip:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .delivery-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .toggle-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(86, 19, 24, 0.22);
+      background: var(--crema-light);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--borgona);
+      cursor: pointer;
+    }
+
+    .toggle-btn.active {
+      background: var(--borgona);
+      color: var(--crema);
+      border-color: var(--borgona);
+    }
+
+    /* Payment Options */
+    .payment-options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .payment-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(86, 19, 24, 0.2);
+      background: var(--crema-light);
+      cursor: pointer;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+
+    .payment-card.selected {
+      border-color: var(--borgona);
+      background: var(--crema);
+      box-shadow: inset 0 0 0 1px var(--borgona);
+    }
+
+    .payment-card input {
+      accent-color: var(--borgona);
+      margin: 0;
+    }
+
+    .payment-card strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--borgona);
+    }
+
+    .payment-card span {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .payment-note {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .drawer-footer {
+      padding: 16px 24px 20px;
+      background: var(--white);
+      border-top: 1px solid rgba(200, 157, 84, 0.4);
+      flex-shrink: 0;
+    }
+
+    .total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .total-row strong {
+      font-size: 21px;
+      color: var(--borgona);
+    }
+
+    /* ================= ORDER CONFIRMATION CELEBRATION ================= */
+    .confirm-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(61, 12, 16, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .confirm-overlay.open {
+      display: flex;
+      animation: fadeIn 260ms ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .star-burst-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .burst-star {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      color: var(--dorado-soft);
+      opacity: 0;
+      animation: starRise 2.8s ease-out forwards;
+    }
+
+    @keyframes starRise {
+      0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.3) rotate(0deg);
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-220px) scale(1.25) rotate(140deg);
+      }
+    }
+
+    .confirm-card {
+      position: relative;
+      z-index: 2;
+      max-width: 500px;
+      width: 100%;
+      background: var(--crema-light);
+      color: var(--ink);
+      border-radius: var(--radius-hero);
+      border: 2px solid var(--dorado);
+      padding: 36px 30px;
+      text-align: center;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+      animation: popUp 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: scale(0.9) translateY(18px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .confirm-badge {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 999px;
+      background: var(--borgona);
+      color: var(--dorado-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--dorado);
+    }
+
+    .confirm-card h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 28px;
+      color: var(--borgona);
+    }
+
+    .confirm-code {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--crema);
+      border: 1px solid var(--dorado);
+      color: var(--borgona);
+      font-weight: 700;
+      font-size: 13.5px;
+      margin-bottom: 16px;
+    }
+
+    .confirm-summary {
+      text-align: left;
+      background: var(--white);
+      border: 1px solid rgba(200, 157, 84, 0.35);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: var(--ink);
+      margin-bottom: 20px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .confirm-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    /* ================= GENERIC MODALS ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(36, 16, 18, 0.68);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 140;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(640px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--crema-light);
+      color: var(--ink);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--dorado);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.38);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-head {
+      padding: 18px 24px;
+      background: var(--borgona);
+      color: var(--crema);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--dorado);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 21px;
+    }
+
+    .modal-content {
+      padding: 24px;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .modal-content h4 {
+      margin: 18px 0 6px;
+      color: var(--borgona);
+      font-size: 15px;
+    }
+
+    .catalog-event-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 13.5px;
+    }
+
+    .catalog-event-table th,
+    .catalog-event-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(200, 157, 84, 0.35);
+    }
+
+    .catalog-event-table th {
+      background: var(--crema);
+      color: var(--borgona);
+      font-weight: 700;
+    }
+
+    /* ================= TOAST ================= */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 90px);
+      background: var(--borgona-deep);
+      color: var(--crema);
+      border: 1px solid var(--dorado);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
+      z-index: 160;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    /* ================= REVEAL ANIMATION ================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 560ms ease, transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= FLOATING WHATSAPP ================= */
+    .wa-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 55;
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      background: #1f8a4c;
+      color: var(--white);
+      border: 2px solid var(--crema);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      transition: transform var(--transition);
+    }
+
+    .wa-float:hover {
+      transform: scale(1.08);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-grid,
+      .corp-grid,
+      .about-card { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sticky-bar-links { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      .page-shell { padding: 10px; }
+      .hero-frame {
+        min-height: calc(100vh - 20px);
+        max-height: none;
+        border-radius: 24px;
+      }
+      .top-nav { padding: 16px 18px; }
+      .hero-title {
+        font-size: 40px;
+        line-height: 1.08;
+      }
+      .hero-bottom { padding: 8px 18px 40px; }
+      .hero-crest-svg { width: 112px; height: 112px; }
+      .section { padding: 60px 16px; }
+      .product-grid { grid-template-columns: 1fr; }
+      .trust-strip { grid-template-columns: 1fr; padding: 20px 16px 0; }
+      .events-gallery-grid { grid-template-columns: 1fr; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      .about-copy { padding: 32px 24px; }
+      .about-stats { grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .events-card, .corp-form-card { padding: 24px; }
+    }
+
+    /* ================= REDUCED MOTION ================= */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ================= PRINT EVENTS CATALOG ================= */
+    @media print {
+      body > *:not(#modalEventsCatalog) {
+        display: none !important;
+      }
+      #modalEventsCatalog {
+        display: block !important;
+        position: static !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      #modalEventsCatalog .modal-card {
+        max-height: none !important;
+        box-shadow: none !important;
+        border: 0 !important;
+        width: 100% !important;
+      }
+      #modalEventsCatalog .icon-close,
+      #modalEventsCatalog .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <div class="sticky-bar" id="stickyBar" aria-hidden="true">
+    <a href="#inicio" class="brand-link" style="gap:8px;">
+      <span style="width:30px;height:30px;display:inline-flex;">
+        <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" fill="none" stroke="#C89D54" stroke-width="2.4"/>
+          <text x="32" y="42" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="30" fill="#F7E6D3">M</text>
+        </svg>
+      </span>
+      <strong style="font-family:var(--font-serif);font-size:17px;letter-spacing:0.04em;">Maelle</strong>
+    </a>
+    <nav class="sticky-bar-links" aria-label="Navegación rápida">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#empresas">Maelle empresas</a>
+      <a href="#nosotros">Nosotros</a>
+    </nav>
+    <button type="button" class="btn-cart-nav" data-open-cart style="padding:8px 14px;font-size:13px;">
+      <span>Carrito</span>
+      <span class="cart-badge" data-cart-count>0</span>
+    </button>
+  </div>
+
+  <!-- HERO FRAME (32px rounded, 16px outer frame, 1400px max-width, single burgundy color + floating stars) -->
+  <div class="page-shell" id="inicio">
+    <header class="hero-frame">
+      <canvas id="heroStarsCanvas" aria-hidden="true"></canvas>
+
+      <nav class="top-nav" aria-label="Navegación principal">
+        <a href="#inicio" class="brand-link" aria-label="Maelle Pastelería de Autor - Inicio">
+          <span class="brand-logo-wrap" id="navLogoSlot">
+            <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+              <circle cx="32" cy="32" r="29" fill="#3d0c10" stroke="#C89D54" stroke-width="2.2"/>
+              <circle cx="32" cy="32" r="23.5" fill="none" stroke="#C89D54" stroke-width="0.9" stroke-dasharray="2 3"/>
+              <path d="M32 6 L33.5 10.5 L38 12 L33.5 13.5 L32 18 L30.5 13.5 L26 12 L30.5 10.5 Z" fill="#DFBE82"/>
+              <text x="32" y="43" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-style="italic" font-weight="600" font-size="27" fill="#F7E6D3">M</text>
+            </svg>
+          </span>
+          <span class="brand-wordmark">
+            <strong>Maelle</strong>
+            <span>Pastelería de Autor</span>
+          </span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#eventos">Eventos</a></li>
+          <li><a href="#empresas">Maelle empresas</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" class="btn-cart-nav" data-open-cart aria-label="Abrir carrito de compras">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span>Carrito</span>
+            <span class="cart-badge" data-cart-count>0</span>
+          </button>
+          <button type="button" class="menu-toggle" id="openMobileMenu" aria-label="Abrir menú">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <div class="hero-emblem-stage">
+        <div class="hero-crest-card">
+          <div id="heroLogoSlot">
+            <svg class="hero-crest-svg" viewBox="0 0 180 180" aria-label="Emblema Maelle Pastelería de Autor">
+              <circle cx="90" cy="90" r="82" fill="rgba(61,12,16,0.55)" stroke="#C89D54" stroke-width="2"/>
+              <circle cx="90" cy="90" r="72" fill="none" stroke="#DFBE82" stroke-width="0.9" stroke-dasharray="3 4"/>
+              <path d="M90 14 L93 24 L103 27 L93 30 L90 40 L87 30 L77 27 L87 24 Z" fill="#DFBE82"/>
+              <path d="M40 90 L44 92 L46 96 L48 92 L52 90 L48 88 L46 84 L44 88 Z" fill="#C89D54"/>
+              <path d="M128 90 L132 92 L134 96 L136 92 L140 90 L136 88 L134 84 L132 88 Z" fill="#C89D54"/>
+              <text x="90" y="106" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-style="italic" font-weight="600" font-size="64" fill="#F7E6D3">M</text>
+              <line x1="60" y1="124" x2="120" y2="124" stroke="#C89D54" stroke-width="1"/>
+              <text x="90" y="142" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" letter-spacing="4" fill="#DFBE82">MAELLE</text>
+            </svg>
+          </div>
+          <span class="hero-pill">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg>
+            CABA &amp; Gran Buenos Aires
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <h1 class="hero-title">Alta pastelería hecha <em>con detalle</em></h1>
+        <p class="hero-subtitle">
+          Tortas de autor, desayunos, opciones Sin TACC, sin harina y proteicas elaboradas por Malena Directter. Elegí tus favoritos y coordiná entrega diurna con 24&nbsp;hs de anticipación.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#catalogo" class="btn btn-primary-gold">Explorar catálogo</a>
+          <a href="#eventos" class="btn btn-outline-cream">Eventos &amp; Empresas</a>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- TRUST STRIP -->
+  <section class="trust-strip reveal" aria-label="Ventajas de Maelle">
+    <div class="trust-item">
+      <div class="trust-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+      </div>
+      <div>
+        <h3>24 hs de anticipación</h3>
+        <p>Calendario en tiempo real con franjas diurnas disponibles.</p>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      </div>
+      <div>
+        <h3>CABA &amp; GBA</h3>
+        <p>Envío programado a domicilio o retiro coordinado por taller.</p>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      </div>
+      <div>
+        <h3>Pagos flexibles</h3>
+        <p>Mercado Pago, tarjeta de débito y tarjeta de crédito.</p>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </div>
+      <div>
+        <h3>Atención directa</h3>
+        <p>Confirmás tu pedido y enviás el detalle listo por WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- ================= CATÁLOGO ================= -->
+    <section class="section" id="catalogo">
+      <div class="section-head reveal">
+        <span class="eyebrow">Nuestra Carta</span>
+        <h2 class="section-title">Creaciones <em>artesanales</em></h2>
+        <p class="section-desc">
+          Filtrá por categoría o buscá tu próxima torta, desayuno o box de cookies. Todos los precios están expresados en pesos argentinos (ARS).
+        </p>
+      </div>
+
+      <div class="catalog-controls reveal">
+        <div class="catalog-top-row">
+          <div class="search-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="catalogSearch" placeholder="Buscar torta, cookie, Sin TACC, desayuno..." aria-label="Buscar productos" />
+          </div>
+          <span class="catalog-count" id="catalogCount">Mostrando productos</span>
+        </div>
+        <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filtrar por categoría"></div>
+      </div>
+
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    </section>
+
+    <!-- ================= EVENTOS ================= -->
+    <section class="section-band-cream" id="eventos">
+      <div class="section split-grid">
+        <div class="events-card reveal">
+          <span class="eyebrow" style="margin-bottom:10px;">Eventos Sociales</span>
+          <h2 class="section-title" style="text-align:left;font-size:clamp(28px,3.2vw,38px);">Mesas dulces que se <em>recuerdan</em></h2>
+          <p class="section-desc" style="text-align:left;">
+            Diseñamos propuestas integrales a medida para cada celebración, combinando estética borgoña, crema y dorado con sabores clásicos y de autor.
+          </p>
+          <ul class="events-list">
+            <li>
+              <span class="check-dot" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span><strong>Casamientos &amp; 15 años:</strong> tortas de varios pisos, bocados finos y degustación previa.</span>
+            </li>
+            <li>
+              <span class="check-dot" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span><strong>Cumpleaños &amp; celebraciones:</strong> tortas personalizadas, cookies temáticas y mini tortas individuales.</span>
+            </li>
+            <li>
+              <span class="check-dot" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span><strong>Opciones inclusivas:</strong> variantes Sin TACC, sin harina y proteicas dentro de la misma mesa.</span>
+            </li>
+          </ul>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <button type="button" class="btn btn-borgona" id="btnOpenEventsCatalog">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+              Ver catálogo de eventos (PDF)
+            </button>
+            <a class="btn btn-outline-borgona" href="https://wa.me/5491124610460?text=Hola%20Maelle%2C%20quiero%20consultar%20presupuesto%20para%20un%20evento." target="_blank" rel="noopener noreferrer">
+              Consultar por WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="events-gallery-grid reveal">
+          <div class="event-tile">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#DFBE82" stroke-width="1.6" aria-hidden="true"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/></svg>
+            <div>
+              <h3>Tortas de 1 a 3 pisos</h3>
+              <p>Diseños en buttercream, ganache o cobertura clásica a pedido.</p>
+            </div>
+          </div>
+          <div class="event-tile light">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#561318" stroke-width="1.6" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8V4"/><path d="M9 4h6"/></svg>
+            <div>
+              <h3>Mesas dulces completas</h3>
+              <p>Desde 15 hasta 150 invitados con armado coordinado.</p>
+            </div>
+          </div>
+          <div class="event-tile light">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#561318" stroke-width="1.6" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <div>
+              <h3>Degustaciones privadas</h3>
+              <p>Armá tu box con tus rellenos favoritos antes del evento.</p>
+            </div>
+          </div>
+          <div class="event-tile">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#DFBE82" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            <div>
+              <h3>Souvenirs comestibles</h3>
+              <p>Cookies y alfajores en empaque individual con cinta dorada.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MAELLE EMPRESAS ================= -->
+    <section class="section-band-burgundy" id="empresas">
+      <div class="section corp-grid">
+        <div class="reveal">
+          <span class="eyebrow" style="margin-bottom:10px;">B2B &amp; Corporativo</span>
+          <h2 class="section-title" style="text-align:left;">Maelle <em>empresas</em></h2>
+          <p class="section-desc" style="text-align:left;">
+            Soluciones de pastelería premium para equipos, clientes y lanzamientos de marca en CABA y Gran Buenos Aires.
+          </p>
+
+          <div class="corp-benefits">
+            <div class="corp-benefit">
+              <h3>Coffee breaks &amp; desayunos corporativos</h3>
+              <p>Bandejas listas para servir en reuniones, directorios, capacitaciones y jornadas de oficina.</p>
+            </div>
+            <div class="corp-benefit">
+              <h3>Regalos empresariales &amp; fechas especiales</h3>
+              <p>Boxes personalizados con tarjetería institucional, paleta de tu marca y entregas coordinadas multi-destino.</p>
+            </div>
+            <div class="corp-benefit">
+              <h3>Facturación y atención dedicada</h3>
+              <p>Emitimos comprobantes fiscales y coordinamos cada entrega desde nuestro canal corporativo.</p>
+            </div>
+          </div>
+
+          <div class="corp-email-box">
+            <div>
+              <small style="display:block;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--dorado-soft);">Correo corporativo</small>
+              <span id="corpEmailText">empresas@maellepasteleria.com.ar</span>
+            </div>
+            <button type="button" class="btn btn-primary-gold" id="btnCopyEmail" style="padding:8px 16px;font-size:13px;">Copiar correo</button>
+          </div>
+        </div>
+
+        <div class="corp-form-card reveal">
+          <h3>Solicitá tu propuesta corporativa</h3>
+          <p>Completá los datos y generamos tu consulta lista para enviar por correo o WhatsApp.</p>
+          <form id="corpForm" class="form-grid" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="corpName">Nombre y apellido *</label>
+                <input id="corpName" type="text" required placeholder="Ej: Lucía Fernández" />
+                <span class="field-error">Ingresá tu nombre.</span>
+              </div>
+              <div class="field">
+                <label for="corpCompany">Empresa *</label>
+                <input id="corpCompany" type="text" required placeholder="Nombre de la empresa" />
+                <span class="field-error">Ingresá el nombre de la empresa.</span>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="corpEmail">Correo electrónico *</label>
+                <input id="corpEmail" type="email" required placeholder="nombre@empresa.com" />
+                <span class="field-error">Ingresá un correo válido.</span>
+              </div>
+              <div class="field">
+                <label for="corpPeople">Cantidad estimada</label>
+                <select id="corpPeople">
+                  <option value="10 a 25 personas">10 a 25 personas</option>
+                  <option value="25 a 50 personas">25 a 50 personas</option>
+                  <option value="50 a 100 personas">50 a 100 personas</option>
+                  <option value="Más de 100 personas">Más de 100 personas</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="corpService">Tipo de servicio</label>
+              <select id="corpService">
+                <option value="Desayuno / Coffee break">Desayuno / Coffee break</option>
+                <option value="Boxes regalo empresariales">Boxes regalo empresariales</option>
+                <option value="Lanzamiento o evento de marca">Lanzamiento o evento de marca</option>
+                <option value="Beneficio recurrente para equipos">Beneficio recurrente para equipos</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="corpDetails">Detalles y fecha tentativa</label>
+              <textarea id="corpDetails" placeholder="Contanos zona de entrega, fecha y preferencias alimentarias (Sin TACC, sin harina, proteicas)."></textarea>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;">
+              <button type="submit" class="btn btn-borgona" data-corp-channel="whatsapp" style="padding:12px 14px;font-size:13.5px;">Enviar por WhatsApp</button>
+              <button type="submit" class="btn btn-outline-borgona" data-corp-channel="email" style="padding:12px 14px;font-size:13.5px;">Enviar por correo</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NOSOTROS ================= -->
+    <section class="section" id="nosotros">
+      <div class="about-card reveal">
+        <div class="about-visual">
+          <svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+            <circle cx="60" cy="60" r="54" fill="none" stroke="#C89D54" stroke-width="1.6"/>
+            <path d="M60 12 L62 20 L70 22 L62 24 L60 32 L58 24 L50 22 L58 20 Z" fill="#DFBE82"/>
+            <text x="60" y="76" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="44" fill="#F7E6D3">M</text>
+          </svg>
+          <h3 style="margin:0;font-family:var(--font-serif);font-size:24px;color:var(--crema);">Malena Directter</h3>
+          <p style="margin:0;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:var(--dorado-soft);">Fundadora &amp; Pastelera Profesional</p>
+          <p style="margin:0;font-size:13px;color:rgba(247,230,211,0.82);">Formada en UTHGRA</p>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow" style="margin:0;align-self:flex-start;">Nuestra Historia</span>
+          <h2 class="section-title" style="text-align:left;margin:0;">El oficio detrás de cada <em>porción</em></h2>
+          <p>
+            <strong>Maelle — Pastelería de Autor</strong> nace del encuentro entre la técnica clásica de la pastelería profesional —formada en <strong>UTHGRA</strong>— y una estética contemporánea pensada para celebrar los momentos que importan.
+          </p>
+          <p>
+            Cada torta, cookie, cheesecake y box de desayuno se elabora por pedido con materia prima seleccionada, dedicación artesanal y opciones adaptadas para que todos puedan compartir la mesa: clásicas, Sin TACC, sin harina y proteicas.
+          </p>
+          <div class="about-stats">
+            <div>
+              <strong>24 hs</strong>
+              <span>Anticipación mínima</span>
+            </div>
+            <div>
+              <strong>100%</strong>
+              <span>Elaboración artesanal</span>
+            </div>
+            <div>
+              <strong>CABA / GBA</strong>
+              <span>Entregas diurnas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER & LEGAL ================= -->
+  <footer class="site-footer" id="contacto">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <div class="brand-link" style="margin-bottom:14px;">
+          <span style="width:40px;height:40px;display:inline-flex;">
+            <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
+              <circle cx="32" cy="32" r="29" fill="none" stroke="#C89D54" stroke-width="2"/>
+              <text x="32" y="42" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="28" fill="#F7E6D3">M</text>
+            </svg>
+          </span>
+          <span class="brand-wordmark">
+            <strong>Maelle</strong>
+            <span>Pastelería de Autor</span>
+          </span>
+        </div>
+        <p style="margin:0;font-size:13.8px;line-height:1.6;max-width:300px;color:rgba(247,230,211,0.78);">
+          Pastelería artesanal de autor en Buenos Aires, creada por Malena Directter. Pedidos personalizados y entregas diurnas programadas en CABA y Gran Buenos Aires.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Secciones</h4>
+        <ul class="footer-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#eventos">Eventos</a></li>
+          <li><a href="#empresas">Maelle empresas</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto directo</h4>
+        <ul class="footer-links">
+          <li><a href="https://wa.me/5491124610460" target="_blank" rel="noopener noreferrer">WhatsApp: +54 9 11 2461-0460</a></li>
+          <li><a href="https://www.instagram.com/maelle.pasteleria/" target="_blank" rel="noopener noreferrer">Instagram: @maelle.pasteleria</a></li>
+          <li><a href="mailto:empresas@maellepasteleria.com.ar">empresas@maellepasteleria.com.ar</a></li>
+          <li>Entregas: Lun a Dom · 09:00 a 20:00 hs</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Información legal</h4>
+        <ul class="footer-links">
+          <li><button type="button" class="footer-link-btn" data-open-modal="modalPrivacy">Política de Privacidad</button></li>
+          <li><button type="button" class="footer-link-btn" data-open-modal="modalTerms">Términos y Condiciones</button></li>
+          <li><a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" target="_blank" rel="noopener noreferrer">Defensa de las y los Consumidores</a></li>
+        </ul>
+        <button type="button" class="btn-arrepentimiento" data-open-modal="modalArrepentimiento">
+          Botón de Arrepentimiento
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-legal-note">
+        Operación comercial en República Argentina. Cumplimiento fiscal (AFIP/ARCA, Ingresos Brutos ARBA/AGIP), carnet de manipulador de alimentos y habilitación bromatológica vigente. Para solicitar datos fiscales o comprobantes, escribí a <a href="mailto:empresas@maellepasteleria.com.ar">empresas@maellepasteleria.com.ar</a>.
+      </div>
+      <div>© <span id="yearNow">2026</span> Maelle — Pastelería de Autor</div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/5491124610460?text=Hola%20Maelle%2C%20quisiera%20hacer%20una%20consulta." class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp a Maelle">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/>
+    </svg>
+  </a>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu-backdrop" id="mobileBackdrop"></div>
+  <aside class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(200,157,84,0.35);padding-bottom:14px;">
+      <strong style="font-family:var(--font-serif);font-size:21px;">Maelle</strong>
+      <button type="button" class="icon-close" id="closeMobileMenu" aria-label="Cerrar menú">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <ul class="mobile-menu-links">
+      <li><a href="#inicio" data-close-mobile>Inicio</a></li>
+      <li><a href="#catalogo" data-close-mobile>Catálogo</a></li>
+      <li><a href="#eventos" data-close-mobile>Eventos</a></li>
+      <li><a href="#empresas" data-close-mobile>Maelle empresas</a></li>
+      <li><a href="#nosotros" data-close-mobile>Nosotros</a></li>
+      <li><a href="#contacto" data-close-mobile>Contacto</a></li>
+    </ul>
+    <button type="button" class="btn btn-primary-gold" data-open-cart data-close-mobile style="margin-top:auto;">
+      Abrir carrito (<span data-cart-count>0</span>)
+    </button>
+  </aside>
+
+  <!-- CART DRAWER -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <div class="drawer-header">
+      <div>
+        <h2 id="cartDrawerTitle">Tu pedido</h2>
+        <small style="color:var(--dorado-soft);font-size:12px;">Entregas diurnas · mín. 24 hs de anticipación</small>
+      </div>
+      <button type="button" class="icon-close" id="closeCartDrawer" aria-label="Cerrar carrito">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="cartDrawerBody">
+      <!-- Empty state -->
+      <div class="cart-empty" id="cartEmptyState">
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#C89D54" stroke-width="1.4" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <p style="margin:0;font-size:15px;">Tu carrito está vacío por ahora.</p>
+        <a href="#catalogo" class="btn btn-borgona" id="btnGoCatalog">Ver catálogo</a>
+      </div>
+
+      <!-- Populated checkout flow -->
+      <div id="cartCheckoutFlow" style="display:none;flex-direction:column;gap:18px;">
+        <!-- 1. Items -->
+        <div class="cart-block">
+          <div class="cart-block-title">
+            <span>1. Productos seleccionados</span>
+            <button type="button" id="btnClearCart" style="background:none;border:0;color:var(--danger);font-size:11.5px;cursor:pointer;font-weight:600;text-transform:none;letter-spacing:0;">Vaciar</button>
+          </div>
+          <div class="cart-items-list" id="cartItemsList"></div>
+        </div>
+
+        <!-- 2. Real-time Delivery Calendar -->
+        <div class="cart-block">
+          <div class="cart-block-title">
+            <span>2. Día y franja horaria *</span>
+            <span class="cal-live-clock" id="calLiveClock"></span>
+          </div>
+          <div class="cal-nav">
+            <button type="button" class="cal-nav-btn" id="calPrevMonth" aria-label="Mes anterior">‹</button>
+            <span class="cal-month-label" id="calMonthLabel"></span>
+            <button type="button" class="cal-nav-btn" id="calNextMonth" aria-label="Mes siguiente">›</button>
+          </div>
+          <div class="cal-weekdays" aria-hidden="true">
+            <span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span>
+          </div>
+          <div class="cal-days" id="calDaysGrid"></div>
+          <div style="margin-top:12px;">
+            <small style="display:block;font-size:12px;color:var(--ink-muted);font-weight:600;">Franja diurna disponible:</small>
+            <div class="slots-grid" id="timeSlotsGrid"></div>
+          </div>
+          <p class="field-error" id="scheduleError" style="margin:8px 0 0;">Seleccioná un día y una franja horaria con al menos 24 hs de anticipación.</p>
+        </div>
+
+        <!-- 3. Delivery & Customer Details -->
+        <div class="cart-block">
+          <div class="cart-block-title"><span>3. Tus datos y modalidad *</span></div>
+          <div class="delivery-toggle" role="group" aria-label="Modalidad de entrega">
+            <button type="button" class="toggle-btn active" data-mode="envio">Envío (CABA / GBA)</button>
+            <button type="button" class="toggle-btn" data-mode="retiro">Retiro por taller</button>
+          </div>
+
+          <div class="form-grid" id="customerForm">
+            <div class="field" id="fieldName">
+              <label for="custName">Nombre y apellido *</label>
+              <input id="custName" type="text" placeholder="Ej: Sofía Gómez" autocomplete="name" />
+              <span class="field-error">Ingresá tu nombre y apellido.</span>
+            </div>
+            <div class="form-row-2">
+              <div class="field" id="fieldPhone">
+                <label for="custPhone">Teléfono / WhatsApp *</label>
+                <input id="custPhone" type="tel" placeholder="11 2345-6789" autocomplete="tel" />
+                <span class="field-error">Ingresá un teléfono de contacto.</span>
+              </div>
+              <div class="field" id="fieldEmail">
+                <label for="custEmail">Correo electrónico</label>
+                <input id="custEmail" type="email" placeholder="opcional@correo.com" autocomplete="email" />
+                <span class="field-error">Revisá el formato del correo.</span>
+              </div>
+            </div>
+            <div id="deliveryAddressFields" class="form-grid" style="gap:12px;">
+              <div class="field" id="fieldZone">
+                <label for="custZone">Zona de entrega *</label>
+                <select id="custZone">
+                  <option value="CABA">CABA (costo a confirmar por barrio)</option>
+                  <option value="GBA Norte">GBA Norte (costo a confirmar)</option>
+                  <option value="GBA Oeste">GBA Oeste (costo a confirmar)</option>
+                  <option value="GBA Sur">GBA Sur (costo a confirmar)</option>
+                </select>
+              </div>
+              <div class="field" id="fieldAddress">
+                <label for="custAddress">Dirección, piso/depto y localidad *</label>
+                <input id="custAddress" type="text" placeholder="Av. Corrientes 1234, 3B - CABA" autocomplete="street-address" />
+                <span class="field-error">Ingresá la dirección de entrega.</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="custNotes">Dedicatoria, sabores o indicaciones</label>
+              <textarea id="custNotes" placeholder="Ej: Feliz cumple en chocolate, sin frutos secos, tocar timbre 3B."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Payment Method -->
+        <div class="cart-block">
+          <div class="cart-block-title"><span>4. Medio de pago *</span></div>
+          <div class="payment-options" id="paymentOptions">
+            <label class="payment-card selected">
+              <input type="radio" name="paymentMethod" value="Mercado Pago" checked />
+              <div>
+                <strong>Mercado Pago</strong>
+                <span>Dinero en cuenta, transferencia o link de pago seguro</span>
+              </div>
+            </label>
+            <label class="payment-card">
+              <input type="radio" name="paymentMethod" value="Tarjeta de débito" />
+              <div>
+                <strong>Tarjeta de débito</strong>
+                <span>A través de link de pago oficial al confirmar</span>
+              </div>
+            </label>
+            <label class="payment-card">
+              <input type="radio" name="paymentMethod" value="Tarjeta de crédito" />
+              <div>
+                <strong>Tarjeta de crédito</strong>
+                <span>Hasta cuotas disponibles según banco vía link seguro</span>
+              </div>
+            </label>
+          </div>
+          <p class="payment-note">
+            Por tu seguridad, nunca solicitamos datos de tarjeta en esta página. Al confirmar el pedido te enviamos el resumen y el link de pago por WhatsApp (+54 9 11 2461-0460).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-footer" id="cartDrawerFooter" style="display:none;">
+      <div class="total-row">
+        <span>Subtotal productos</span>
+        <strong id="cartTotalValue">$ 0</strong>
+      </div>
+      <p style="margin:-6px 0 12px;font-size:11.5px;color:var(--ink-muted);" id="shippingNote">El costo de envío se confirma por barrio vía WhatsApp.</p>
+      <button type="button" class="btn btn-borgona" id="btnConfirmOrder" style="width:100%;">
+        Confirmar pedido
+      </button>
+    </div>
+  </aside>
+
+  <!-- ORDER CONFIRMATION OVERLAY -->
+  <div class="confirm-overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="star-burst-layer" id="starBurstLayer" aria-hidden="true"></div>
+    <div class="confirm-card">
+      <div class="confirm-badge" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.4z"/>
+        </svg>
+      </div>
+      <h2 id="confirmTitle">¡Pedido confirmado!</h2>
+      <div class="confirm-code" id="confirmCode">MAE-0000</div>
+      <p style="margin:0 0 16px;font-size:14px;color:var(--ink-muted);">
+        Gracias por elegir Maelle. Enviá el resumen listo a nuestro WhatsApp para agendar la producción y recibir tu link de pago.
+      </p>
+      <div class="confirm-summary" id="confirmSummary"></div>
+      <div class="confirm-actions">
+        <a id="confirmWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-borgona" style="background:#1f8a4c;border-color:#1f8a4c;">
+          Enviar pedido por WhatsApp
+        </a>
+        <button type="button" class="btn btn-outline-borgona" id="btnCloseConfirm">
+          Seguir navegando
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CATÁLOGO DE EVENTOS (PRINT / PDF) -->
+  <div class="modal-overlay" id="modalEventsCatalog" role="dialog" aria-modal="true" aria-labelledby="eventsModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="eventsModalTitle">Catálogo de Eventos — Maelle</h3>
+        <button type="button" class="icon-close" data-close-modal aria-label="Cerrar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-content">
+        <p style="margin-top:0;"><strong>Maelle — Pastelería de Autor</strong> · Malena Directter (UTHGRA) · CABA y Gran Buenos Aires · WhatsApp +54 9 11 2461-0460 · empresas@maellepasteleria.com.ar</p>
+        <h4>Propuestas destacadas</h4>
+        <table class="catalog-event-table">
+          <thead>
+            <tr>
+              <th>Propuesta</th>
+              <th>Incluye</th>
+              <th>Desde</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mesa Dulce Íntima</strong><br><small>15 a 20 invitados</small></td>
+              <td>1 torta principal + 24 bocados (mini tortas, cookies XL y alfajores)</td>
+              <td>$ 89.000</td>
+            </tr>
+            <tr>
+              <td><strong>Mesa Dulce Celebración</strong><br><small>30 a 40 invitados</small></td>
+              <td>1 torta 2 pisos o 2 tortas de autor + 48 bocados variados</td>
+              <td>$ 168.000</td>
+            </tr>
+            <tr>
+              <td><strong>Torta Eventos 2 pisos</strong><br><small>30 porciones</small></td>
+              <td>Diseño personalizado en buttercream o ganache con paleta a elección</td>
+              <td>$ 115.000</td>
+            </tr>
+            <tr>
+              <td><strong>Box Degustación</strong><br><small>Para 4 personas</small></td>
+              <td>4 mini tortas de autor para elegir sabores de tu evento</td>
+              <td>$ 49.000</td>
+            </tr>
+          </tbody>
+        </table>
+        <p><small>Las reservas de eventos se congelan con seña del 50% y mínimo 10 días de anticipación. Contamos con opciones Sin TACC, sin harina y proteicas.</small></p>
+        <div class="no-print" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;">
+          <button type="button" class="btn btn-borgona" id="btnPrintEventsCatalog">Descargar / Guardar como PDF</button>
+          <a href="https://wa.me/5491124610460?text=Hola%20Maelle%2C%20vi%20el%20cat%C3%A1logo%20de%20eventos%20y%20quiero%20reservar%20fecha." target="_blank" rel="noopener noreferrer" class="btn btn-outline-borgona">Reservar fecha</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BOTÓN DE ARREPENTIMIENTO -->
+  <div class="modal-overlay" id="modalArrepentimiento" role="dialog" aria-modal="true" aria-labelledby="arrepTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="arrepTitle">Botón de Arrepentimiento</h3>
+        <button type="button" class="icon-close" data-close-modal aria-label="Cerrar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-content">
+        <p style="margin-top:0;">
+          Conforme a la Ley 24.240 de Defensa del Consumidor y Resolución 424/2020, podés solicitar la revocación de tu compra dentro de los 10 días corridos. Para productos perecederos o elaborados a medida, evaluamos el estado de producción antes del despacho.
+        </p>
+        <form id="arrepForm" class="form-grid" novalidate>
+          <div class="field">
+            <label for="arrepOrder">Código de pedido *</label>
+            <input id="arrepOrder" type="text" required placeholder="Ej: MAE-4821" />
+          </div>
+          <div class="field">
+            <label for="arrepEmail">Correo o teléfono con el que realizaste el pedido *</label>
+            <input id="arrepEmail" type="text" required placeholder="nombre@correo.com o 11 2345-6789" />
+          </div>
+          <div class="field">
+            <label for="arrepReason">Motivo (opcional)</label>
+            <textarea id="arrepReason" placeholder="Detallanos brevemente tu solicitud."></textarea>
+          </div>
+          <button type="submit" class="btn btn-borgona">Enviar solicitud de arrepentimiento</button>
+        </form>
+        <div id="arrepResult" style="display:none;margin-top:16px;padding:14px;border-radius:12px;background:#edf7f1;color:#1b5e3c;border:1px solid #8fd1ad;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: POLÍTICA DE PRIVACIDAD -->
+  <div class="modal-overlay" id="modalPrivacy" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="privacyTitle">Política de Privacidad</h3>
+        <button type="button" class="icon-close" data-close-modal aria-label="Cerrar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-content">
+        <p style="margin-top:0;">En cumplimiento de la Ley 25.326 de Protección de Datos Personales de la República Argentina, informamos cómo tratamos los datos que brindás en Maelle — Pastelería de Autor.</p>
+        <h4>Datos recopilados</h4>
+        <p>Solo utilizamos el nombre, teléfono, correo electrónico y dirección de entrega que cargás voluntariamente para preparar, coordinar y facturar tu pedido.</p>
+        <h4>Almacenamiento y pagos</h4>
+        <p>El carrito se guarda únicamente en el navegador de tu dispositivo (almacenamiento local). Esta página no recopila ni almacena números de tarjetas ni claves bancarias; los pagos se gestionan mediante plataformas oficiales (Mercado Pago) al confirmar tu pedido.</p>
+        <h4>Derechos del titular</h4>
+        <p>Podés solicitar acceso, rectificación o eliminación de tus datos escribiendo a empresas@maellepasteleria.com.ar.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TÉRMINOS Y CONDICIONES -->
+  <div class="modal-overlay" id="modalTerms" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="termsTitle">Términos y Condiciones</h3>
+        <button type="button" class="icon-close" data-close-modal aria-label="Cerrar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-content">
+        <h4>Pedidos y anticipación</h4>
+        <p>Los pedidos regulares requieren al menos 24 horas de anticipación. Las tortas personalizadas y eventos requieren coordinación previa según agenda.</p>
+        <h4>Entregas y conservación</h4>
+        <p>Las entregas se realizan en franjas diurnas dentro de CABA y Gran Buenos Aires. Recomendamos refrigerar tortas y cheesecakes apenas recibidos y mantenerlos entre 2°C y 6°C.</p>
+        <h4>Alérgenos e ingredientes</h4>
+        <p>Contamos con línea Sin TACC y sin harina. Las elaboraciones se preparan con estrictas buenas prácticas bromatológicas; ante celiaquía severa o alergias específicas, indicalo siempre en las notas del pedido.</p>
+        <h4>Precios y confirmación</h4>
+        <p>Los precios publicados están expresados en pesos argentinos (ARS) y el pedido queda confirmado una vez acreditado el pago o seña acordada por WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         CONFIGURACIÓN DE LA MARCA (Opcional: si subís tus PNG originales a la
+         raíz del repositorio maelleWeb, colocá acá sus nombres exactos para
+         reemplazar automáticamente los emblemas vectoriales integrados).
+      ===================================================================== */
+      const MAELLE_CONFIG = {
+        whatsappNumber: '5491124610460',
+        corporateEmail: 'empresas@maellepasteleria.com.ar',
+        instagramHandle: '@maelle.pasteleria',
+        minLeadHours: 24,
+        optionalPngLogos: {
+          // Ejemplo: nav: './logo-maelle-blanco.png',
+          //          hero: './logo-maelle-transparente.png'
+          nav: '',
+          hero: ''
+        },
+        daytimeSlots: [
+          { id: '09-12', label: '09:00 – 12:00', startHour: 9 },
+          { id: '12-15', label: '12:00 – 15:00', startHour: 12 },
+          { id: '15-18', label: '15:00 – 18:00', startHour: 15 },
+          { id: '18-20', label: '18:00 – 20:00', startHour: 18 }
+        ]
+      };
+
+      const CATEGORIES = [
+        'Todos',
+        'Desayuno',
+        'Tortas',
+        'Mini tortas',
+        'Sin harina',
+        'Sin TACC',
+        'Cheesecake',
+        'Cookies',
+        'Proteicas',
+        'Tortas Personalizadas'
+      ];
+
+      /* Catálogo real ($6.900 a $115.000 ARS) */
+      const PRODUCTS = [
+        {
+          id: 'des-01',
+          name: 'Box Desayuno Clásico Maelle',
+          category: 'Desayuno',
+          price: 28500,
+          serves: '1 persona',
+          tag: 'Favorito',
+          bg: 'linear-gradient(135deg, #F7E6D3 0%, #E7C9A6 100%)',
+          icon: 'box',
+          desc: 'Mini torta a elección, cookie artesanal, scon de queso, alfajor de maicena y selección de infusiones.'
+        },
+        {
+          id: 'des-02',
+          name: 'Box Desayuno de Autor (x2)',
+          category: 'Desayuno',
+          price: 46000,
+          serves: '2 personas',
+          tag: 'Para regalar',
+          bg: 'linear-gradient(135deg, #561318 0%, #7C242B 100%)',
+          dark: true,
+          icon: 'box',
+          desc: 'Dos mini tortas, dos cookies XL, budín húmedo, cuadrados de brownie, jugo natural y tarjeta dedicada.'
+        },
+        {
+          id: 'des-03',
+          name: 'Box Brunch Dulce & Salado',
+          category: 'Desayuno',
+          price: 58000,
+          serves: '2 a 3 personas',
+          tag: 'Edición especial',
+          bg: 'linear-gradient(135deg, #EFE0CE 0%, #DCC09F 100%)',
+          icon: 'box',
+          desc: 'Combinación equilibrada de pastelería francesa, brioche artesanal, scones tibios y frutas frescas de estación.'
+        },
+        {
+          id: 'tor-01',
+          name: 'Torta Marquise Belga',
+          category: 'Tortas',
+          price: 48000,
+          serves: '10 a 12 porciones · 20 cm',
+          tag: 'Clásica',
+          bg: 'linear-gradient(135deg, #3D0C10 0%, #6A1B21 100%)',
+          dark: true,
+          icon: 'cake',
+          desc: 'Base húmeda de chocolate amargo 70%, abundante dulce de leche repostero y merengue italiano dorado.'
+        },
+        {
+          id: 'tor-02',
+          name: 'Torta Rogel Artesanal',
+          category: 'Tortas',
+          price: 46500,
+          serves: '12 porciones · 22 cm',
+          tag: 'Más pedida',
+          bg: 'linear-gradient(135deg, #F6E2CC 0%, #E0BE96 100%)',
+          icon: 'cake',
+          desc: 'Finas capas crocantes horneadas una a una, rellenas de dulce de leche y coronadas con merengue.'
+        },
+        {
+          id: 'tor-03',
+          name: 'Lemon Curd & Merengue',
+          category: 'Tortas',
+          price: 42000,
+          serves: '10 porciones · 20 cm',
+          tag: 'Fresca',
+          bg: 'linear-gradient(135deg, #FAF0D7 0%, #EBD29B 100%)',
+          icon: 'cake',
+          desc: 'Masa sablée de almendras, crema ácida de limones seleccionados y picos flameados de merengue italiano.'
+        },
+        {
+          id: 'tor-04',
+          name: 'Torta Red Velvet',
+          category: 'Tortas',
+          price: 54000,
+          serves: '12 a 14 porciones · 22 cm',
+          tag: 'Firma Maelle',
+          bg: 'linear-gradient(135deg, #561318 0%, #852028 100%)',
+          dark: true,
+          icon: 'cake',
+          desc: 'Bizcochuelo aterciopelado de cacao suave en tres capas con frostings sedosos de cream cheese y vainilla.'
+        },
+        {
+          id: 'min-01',
+          name: 'Mini Torta Ganache & Frutos Rojos',
+          category: 'Mini tortas',
+          price: 14500,
+          serves: '1 a 2 porciones',
+          tag: 'Individual',
+          bg: 'linear-gradient(135deg, #4B1015 0%, #742027 100%)',
+          dark: true,
+          icon: 'mini',
+          desc: 'Cremoso de chocolate semiamargo, centro de frutos rojos patagónicos y terminación brillante.'
+        },
+        {
+          id: 'min-02',
+          name: 'Mini Torta Ópera de Café',
+          category: 'Mini tortas',
+          price: 15900,
+          serves: '1 a 2 porciones',
+          tag: 'Autor',
+          bg: 'linear-gradient(135deg, #EEDAC5 0%, #D4B595 100%)',
+          icon: 'mini',
+          desc: 'Capas de gioconda de almendra, almíbar de espresso, ganache intensa y buttercream de café.'
+        },
+        {
+          id: 'min-03',
+          name: 'Box 4 Mini Tortas de Autor',
+          category: 'Mini tortas',
+          price: 49000,
+          serves: '4 a 6 personas',
+          tag: 'Ideal compartir',
+          bg: 'linear-gradient(135deg, #F7E6D3 0%, #E0C19A 100%)',
+          icon: 'mini',
+          desc: 'Selección degustación de cuatro variedades insignia de la semana en caja de presentación con cinta dorada.'
+        },
+        {
+          id: 'sha-01',
+          name: 'Torta de Almendras, Naranja & Cacao',
+          category: 'Sin harina',
+          price: 44000,
+          serves: '10 porciones · 20 cm',
+          tag: 'Sin harina',
+          bg: 'linear-gradient(135deg, #F0D9C0 0%, #D9B182 100%)',
+          icon: 'leaf',
+          desc: 'Elaborada íntegramente con harina de almendras tostadas, ralladura de naranja natural y baño de chocolate.'
+        },
+        {
+          id: 'sha-02',
+          name: 'Brownie Intenso Sin Harina',
+          category: 'Sin harina',
+          price: 36500,
+          serves: '9 porciones cuadradas',
+          tag: 'Sin harina',
+          bg: 'linear-gradient(135deg, #3D0C10 0%, #561318 100%)',
+          dark: true,
+          icon: 'leaf',
+          desc: 'Textura fudge bien húmeda, cacao puro y nueces mariposa caramelizadas con toque de sal marina.'
+        },
+        {
+          id: 'st-01',
+          name: 'Pavlova Frutillas & Crema',
+          category: 'Sin TACC',
+          price: 47000,
+          serves: '8 a 10 porciones',
+          tag: 'Sin TACC',
+          bg: 'linear-gradient(135deg, #FAF0E6 0%, #EED0C8 100%)',
+          icon: 'wheatoff',
+          desc: 'Disco crocante por fuera y tierno por dentro, crema diplomática de vainilla y frutos frescos.'
+        },
+        {
+          id: 'st-02',
+          name: 'Alfajores de Almendra Sin TACC (x6)',
+          category: 'Sin TACC',
+          price: 18900,
+          serves: 'Caja de 6 unidades',
+          tag: 'Sin TACC',
+          bg: 'linear-gradient(135deg, #F7E6D3 0%, #E3C7A3 100%)',
+          icon: 'wheatoff',
+          desc: 'Tapas suaves de almendra, relleno generoso de dulce de leche y cobertura sutil de chocolate.'
+        },
+        {
+          id: 'ch-01',
+          name: 'Cheesecake de Frutos Rojos',
+          category: 'Cheesecake',
+          price: 49500,
+          serves: '10 a 12 porciones · 20 cm',
+          tag: 'Clásico',
+          bg: 'linear-gradient(135deg, #5A151B 0%, #8A2B33 100%)',
+          dark: true,
+          icon: 'cheese',
+          desc: 'Cremoso horneado estilo New York sobre base crocante con reducción casera de frutos del bosque.'
+        },
+        {
+          id: 'ch-02',
+          name: 'Cheesecake Vasco de Pistacho',
+          category: 'Cheesecake',
+          price: 56000,
+          serves: '10 a 12 porciones · 20 cm',
+          tag: 'Tendencia',
+          bg: 'linear-gradient(135deg, #E7E8D8 0%, #C8D0B4 100%)',
+          icon: 'cheese',
+          desc: 'Corteza caramelizada a alta temperatura, centro sumamente cremoso y pasta pura de pistacho.'
+        },
+        {
+          id: 'ck-01',
+          name: 'Cookie XL Choco-Chips & Sal Marina',
+          category: 'Cookies',
+          price: 6900,
+          serves: '1 unidad · 130 g',
+          tag: 'Desde $6.900',
+          bg: 'linear-gradient(135deg, #F2DCC4 0%, #D9B68E 100%)',
+          icon: 'cookie',
+          desc: 'Bordes crocantes, centro tierno con abundante chocolate semiamargo picado y escamas de sal marina.'
+        },
+        {
+          id: 'ck-02',
+          name: 'Cookie Rellena de Pistacho',
+          category: 'Cookies',
+          price: 8200,
+          serves: '1 unidad · 145 g',
+          tag: 'Top ventas',
+          bg: 'linear-gradient(135deg, #EFE9D8 0%, #D3C8AA 100%)',
+          icon: 'cookie',
+          desc: 'Masa de vainilla con chips de chocolate blanco y corazón tibio de crema de pistacho.'
+        },
+        {
+          id: 'ck-03',
+          name: 'Box Cookies Surtidas (x6)',
+          category: 'Cookies',
+          price: 38000,
+          serves: 'Caja de 6 cookies XL',
+          tag: 'Pack ahorro',
+          bg: 'linear-gradient(135deg, #561318 0%, #782026 100%)',
+          dark: true,
+          icon: 'cookie',
+          desc: 'Elegí hasta 6 sabores entre choco-chips, pistacho, red velvet y doble chocolate con avellanas.'
+        },
+        {
+          id: 'pr-01',
+          name: 'Cookies Proteicas Cacao & Avena (x4)',
+          category: 'Proteicas',
+          price: 16500,
+          serves: 'Caja de 4 unidades',
+          tag: 'Proteica',
+          bg: 'linear-gradient(135deg, #E8DACB 0%, #CBB299 100%)',
+          icon: 'bolt',
+          desc: 'Aportan proteína de suero, avena integral y cacao amargo sin azúcar refinada agregada.'
+        },
+        {
+          id: 'pr-02',
+          name: 'Budín Proteico Banana & Maní',
+          category: 'Proteicas',
+          price: 22900,
+          serves: '8 porciones',
+          tag: 'Proteico',
+          bg: 'linear-gradient(135deg, #F5E6D3 0%, #DFBE95 100%)',
+          icon: 'bolt',
+          desc: 'Húmedo y energético, ideal pre o post entrenamiento, con trozos de chocolate 70%.'
+        },
+        {
+          id: 'per-01',
+          name: 'Torta Personalizada Buttercream (1 piso)',
+          category: 'Tortas Personalizadas',
+          price: 72000,
+          serves: '15 porciones aprox.',
+          tag: 'A medida',
+          bg: 'linear-gradient(135deg, #561318 0%, #7E242B 100%)',
+          dark: true,
+          icon: 'crown',
+          desc: 'Elegí bizcochuelo, dos rellenos, paleta de colores y mensaje. Ideal cumpleaños y celebraciones.'
+        },
+        {
+          id: 'per-02',
+          name: 'Torta Personalizada Eventos (2 pisos)',
+          category: 'Tortas Personalizadas',
+          price: 115000,
+          serves: '30 porciones aprox.',
+          tag: 'Alta gama',
+          bg: 'linear-gradient(135deg, #3D0C10 0%, #68171D 100%)',
+          dark: true,
+          icon: 'crown',
+          desc: 'Diseño exclusivo de dos pisos para bodas, 15 años o aniversarios con terminaciones artesanales.'
+        }
+      ];
+
+      /* =====================================================================
+         ICONOS VECTORIALES ELEGANTES PARA PRODUCTOS (cero 404 externos)
+      ===================================================================== */
+      function getCategorySvg(icon, isDark) {
+        const stroke = isDark ? '#DFBE82' : '#561318';
+        const accent = isDark ? '#F7E6D3' : '#C89D54';
+        const map = {
+          cake: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 46h40v6H12z"/><path d="M16 32h32v14H16z"/><path d="M16 36c4 4 8-4 12 0s8-4 12 0 6 0 8 0"/><path d="M22 20h20v12H22z"/><line x1="32" y1="12" x2="32" y2="20"/><circle cx="32" cy="9.5" r="2.5" fill="${accent}" stroke="none"/></svg>`,
+          mini: `<svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 38h28l-4 14H22l-4-14z"/><path d="M15 38c0-7 6-12 17-12s17 5 17 12"/><path d="M24 26c0-4 3-8 8-8s8 4 8 8"/><circle cx="32" cy="14" r="3" fill="${accent}" stroke="none"/></svg>`,
+          box: `<svg width="66" height="66" viewBox="0 0 64 64" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="24" width="40" height="28" rx="3"/><path d="M10 24h44v-7H10z"/><line x1="32" y1="17" x2="32" y2="52" stroke="${accent}"/><path d="M32 17c-5-8-14-6-11 0h11zm0 0c5-8 14-6 11 0H32z"/></svg>`,
+          cookie: `<svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="${stroke}" stroke-width="2"><circle cx="32" cy="32" r="20"/><circle cx="25" cy="26" r="2.3" fill="${accent}" stroke="none"/><circle cx="39" cy="24" r="2" fill="${stroke}" stroke="none"/><circle cx="33" cy="35" r="2.6" fill="${accent}" stroke="none"/><circle cx="24" cy="40" r="2" fill="${stroke}" stroke="none"/><circle cx="41" cy="38" r="2.2" fill="${accent}" stroke="none"/></svg>`,
+          cheese: `<svg width="66" height="66" viewBox="0 0 64 64" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40l20-16 20 16v10H12V40z"/><line x1="12" y1="40" x2="52" y2="40"/><circle cx="32" cy="22" r="3" fill="${accent}" stroke="none"/><circle cx="26" cy="25" r="2.2" fill="${accent}" stroke="none"/><circle cx="38" cy="25" r="2.2" fill="${accent}" stroke="none"/></svg>`,
+          leaf: `<svg width="62" height="62" viewBox="0 0 64 64" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 46c18 0 28-12 28-30-18 0-30 12-30 28z"/><path d="M16 48c8-8 16-16 28-30" stroke="${accent}"/></svg>`,
+          wheatoff: `<svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="20" stroke="${accent}"/><path d="M32 46V20"/><path d="M32 34c-6-1-9-5-9-9 5 0 9 3 9 9zm0 0c6-1 9-5 9-9-5 0-9 3-9 9z"/><line x1="18" y1="18" x2="46" y2="46" stroke="${stroke}"/></svg>`,
+          bolt: `<svg width="62" height="62" viewBox="0 0 64 64" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="20" stroke="${accent}"/><polygon points="35 16 21 35 31 35 29 48 43 29 33 29 35 16" fill="${isDark ? 'rgba(223,190,130,0.2)' : 'rgba(200,157,84,0.25)'}"/></svg>`,
+          crown: `<svg width="66" height="66" viewBox="0 0 64 64" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 44L16 20l10 10 6-14 6 14 10-10 4 24H12z"/><line x1="12" y1="49" x2="52" y2="49" stroke="${accent}"/></svg>`
+        };
+        return map[icon] || map.cake;
+      }
+
+      /* =====================================================================
+         UTILIDADES
+      ===================================================================== */
+      const ARS = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 });
+      const formatPrice = (n) => '$ ' + ARS.format(n);
+
+      const STORAGE_KEY = 'maelle_cart_v1';
+      let state = {
+        activeCategory: 'Todos',
+        search: '',
+        cart: loadCart(),
+        deliveryMode: 'envio',
+        selectedDateStr: '',
+        selectedSlotId: '',
+        viewMonthOffset: 0,
+        paymentMethod: 'Mercado Pago'
+      };
+
+      function loadCart() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter((x) => x && PRODUCTS.some((p) => p.id === x.id) && x.qty > 0);
+        } catch (_err) {
+          return [];
+        }
+      }
+
+      function saveCart() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart));
+        } catch (_err) { /* ignore storage errors */ }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      /* Carga opcional de PNGs si el usuario configura nombres en MAELLE_CONFIG */
+      function applyOptionalPngLogos() {
+        if (MAELLE_CONFIG.optionalPngLogos.nav) {
+          const img = new Image();
+          img.alt = 'Logo Maelle Pastelería';
+          img.style.width = '44px';
+          img.style.height = '44px';
+          img.style.objectFit = 'contain';
+          img.onload = () => {
+            const slot = document.getElementById('navLogoSlot');
+            slot.innerHTML = '';
+            slot.appendChild(img);
+          };
+          img.src = MAELLE_CONFIG.optionalPngLogos.nav;
+        }
+        if (MAELLE_CONFIG.optionalPngLogos.hero) {
+          const img = new Image();
+          img.alt = 'Emblema Maelle Pastelería de Autor';
+          img.style.width = '160px';
+          img.style.height = '160px';
+          img.style.objectFit = 'contain';
+          img.onload = () => {
+            const slot = document.getElementById('heroLogoSlot');
+            slot.innerHTML = '';
+            slot.appendChild(img);
+          };
+          img.src = MAELLE_CONFIG.optionalPngLogos.hero;
+        }
+      }
+
+      /* =====================================================================
+         HERO ESTRELLAS FLOTANTES (CANVAS) — RESPETA PREFERS-REDUCED-MOTION
+      ===================================================================== */
+      function initHeroStars() {
+        const canvas = document.getElementById('heroStarsCanvas');
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext('2d');
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let width = 0, height = 0, stars = [], rafId = null;
+
+        function createStars() {
+          const count = Math.min(82, Math.max(42, Math.floor((width * height) / 15000)));
+          stars = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 2.2 + 0.9,
+            isFourPoint: Math.random() > 0.62,
+            vy: -(Math.random() * 0.24 + 0.08),
+            vx: (Math.random() - 0.5) * 0.12,
+            phase: Math.random() * Math.PI * 2,
+            twinkleSpeed: Math.random() * 0.022 + 0.008,
+            gold: Math.random() > 0.35
+          }));
+        }
+
+        function resize() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = rect.width;
+          height = rect.height;
+          canvas.width = Math.max(1, Math.floor(width * dpr));
+          canvas.height = Math.max(1, Math.floor(height * dpr));
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          createStars();
+          drawFrame(false);
+        }
+
+        function drawFourPointStar(x, y, radius, alpha, color) {
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          const inner = radius * 0.32;
+          for (let i = 0; i < 8; i++) {
+            const r = i % 2 === 0 ? radius * 1.9 : inner;
+            const angle = (i * Math.PI) / 4;
+            const px = x + Math.cos(angle) * r;
+            const py = y + Math.sin(angle) * r;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function drawFrame(advance) {
+          ctx.clearRect(0, 0, width, height);
+          for (const s of stars) {
+            if (advance) {
+              s.y += s.vy;
+              s.x += s.vx;
+              s.phase += s.twinkleSpeed;
+              if (s.y < -12) { s.y = height + 10; s.x = Math.random() * width; }
+              if (s.x < -12) s.x = width + 10;
+              if (s.x > width + 12) s.x = -10;
+            }
+            const alpha = 0.25 + 0.65 * ((Math.sin(s.phase) + 1) / 2);
+            const color = s.gold ? '#DFBE82' : '#F7E6D3';
+            if (s.isFourPoint) {
+              drawFourPointStar(s.x, s.y, s.r + 0.8, alpha, color);
+            } else {
+              ctx.save();
+              ctx.globalAlpha = alpha;
+              ctx.fillStyle = color;
+              ctx.beginPath();
+              ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+          }
+        }
+
+        function loop() {
+          drawFrame(true);
+          rafId = window.requestAnimationFrame(loop);
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+        if (!prefersReduced) {
+          rafId = window.requestAnimationFrame(loop);
+        }
+        window.addEventListener('pagehide', () => {
+          if (rafId) cancelAnimationFrame(rafId);
+        });
+      }
+
+      /* =====================================================================
+         CATÁLOGO Y FILTROS
+      ===================================================================== */
+      function renderFilterPills() {
+        const container = document.getElementById('filterPills');
+        container.innerHTML = '';
+        CATEGORIES.forEach((cat) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pill-btn' + (state.activeCategory === cat ? ' active' : '');
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', state.activeCategory === cat ? 'true' : 'false');
+          btn.textContent = cat;
+          btn.addEventListener('click', () => {
+            state.activeCategory = cat;
+            renderFilterPills();
+            renderProducts();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById('productGrid');
+        const query = state.search.trim().toLowerCase();
+        const filtered = PRODUCTS.filter((p) => {
+          const matchCat = state.activeCategory === 'Todos' || p.category === state.activeCategory;
+          const matchQuery = !query ||
+            p.name.toLowerCase().includes(query) ||
+            p.desc.toLowerCase().includes(query) ||
+            p.category.toLowerCase().includes(query);
+          return matchCat && matchQuery;
+        });
+
+        document.getElementById('catalogCount').textContent =
+          filtered.length === 1 ? '1 creación encontrada' : `${filtered.length} creaciones disponibles`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-catalog">
+              <p style="margin:0 0 12px;font-size:16px;">No encontramos creaciones que coincidan con tu búsqueda.</p>
+              <button type="button" class="btn btn-outline-borgona" id="btnResetFilters">Mostrar todo el catálogo</button>
+            </div>`;
+          const resetBtn = document.getElementById('btnResetFilters');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+              state.activeCategory = 'Todos';
+              state.search = '';
+              document.getElementById('catalogSearch').value = '';
+              renderFilterPills();
+              renderProducts();
+            });
+          }
+          return;
+        }
+
+        grid.innerHTML = filtered.map((p) => `
+          <article class="product-card">
+            <div class="product-visual" style="background:${p.bg};">
+              <span class="product-visual-badge">${p.category}</span>
+              ${getCategorySvg(p.icon, Boolean(p.dark))}
+              <span class="product-visual-tag">${p.tag}</span>
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">${p.name}</h3>
+              <p class="product-desc">${p.desc}</p>
+              <div class="product-meta">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span>${p.serves}</span>
+              </div>
+              <div class="product-footer">
+                <span class="product-price">${formatPrice(p.price)}</span>
+                <button type="button" class="btn-add" data-add-id="${p.id}">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Agregar
+                </button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('[data-add-id]').forEach((btn) => {
+          btn.addEventListener('click', () => addToCart(btn.getAttribute('data-add-id')));
+        });
+      }
+
+      /* =====================================================================
+         CARRITO DE COMPRAS
+      ===================================================================== */
+      function addToCart(productId) {
+        const product = PRODUCTS.find((p) => p.id === productId);
+        if (!product) return;
+        const existing = state.cart.find((item) => item.id === productId);
+        if (existing) existing.qty += 1;
+        else state.cart.push({ id: productId, qty: 1 });
+        saveCart();
+        updateCartBadges(true);
+        renderCart();
+        showToast(`Agregado: ${product.name}`);
+      }
+
+      function updateItemQty(productId, delta) {
+        const idx = state.cart.findIndex((item) => item.id === productId);
+        if (idx === -1) return;
+        state.cart[idx].qty += delta;
+        if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+        saveCart();
+        updateCartBadges(false);
+        renderCart();
+      }
+
+      function getCartTotal() {
+        return state.cart.reduce((sum, item) => {
+          const p = PRODUCTS.find((pr) => pr.id === item.id);
+          return sum + (p ? p.price * item.qty : 0);
+        }, 0);
+      }
+
+      function updateCartBadges(bump) {
+        const count = state.cart.reduce((sum, item) => sum + item.qty, 0);
+        document.querySelectorAll('[data-cart-count]').forEach((el) => {
+          el.textContent = String(count);
+          if (bump) {
+            el.classList.remove('bump');
+            void el.offsetWidth;
+            el.classList.add('bump');
+          }
+        });
+      }
+
+      function renderCart() {
+        const emptyEl = document.getElementById('cartEmptyState');
+        const flowEl = document.getElementById('cartCheckoutFlow');
+        const footerEl = document.getElementById('cartDrawerFooter');
+        const listEl = document.getElementById('cartItemsList');
+
+        if (state.cart.length === 0) {
+          emptyEl.style.display = 'flex';
+          flowEl.style.display = 'none';
+          footerEl.style.display = 'none';
+          return;
+        }
+
+        emptyEl.style.display = 'none';
+        flowEl.style.display = 'flex';
+        footerEl.style.display = 'block';
+
+        listEl.innerHTML = state.cart.map((item) => {
+          const p = PRODUCTS.find((pr) => pr.id === item.id);
+          if (!p) return '';
+          return `
+            <div class="cart-item">
+              <div>
+                <p class="cart-item-title">${p.name}</p>
+                <div class="cart-item-price">${formatPrice(p.price)} c/u · Subtotal: <strong>${formatPrice(p.price * item.qty)}</strong></div>
+              </div>
+              <div class="qty-controls">
+                <button type="button" class="qty-btn" data-qty-id="${p.id}" data-qty-delta="-1" aria-label="Restar unidad">−</button>
+                <span class="qty-val">${item.qty}</span>
+                <button type="button" class="qty-btn" data-qty-id="${p.id}" data-qty-delta="1" aria-label="Sumar unidad">+</button>
+              </div>
+            </div>`;
+        }).join('');
+
+        listEl.querySelectorAll('[data-qty-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            updateItemQty(btn.getAttribute('data-qty-id'), Number(btn.getAttribute('data-qty-delta')));
+          });
+        });
+
+        document.getElementById('cartTotalValue').textContent = formatPrice(getCartTotal());
+        document.getElementById('shippingNote').textContent =
+          state.deliveryMode === 'envio'
+            ? 'El costo de envío se confirma según tu barrio vía WhatsApp.'
+            : 'Retiro sin cargo por taller en horario coordinado.';
+      }
+
+      /* =====================================================================
+         CALENDARIO EN TIEMPO REAL (24 HS DE ANTICIPACIÓN)
+      ===================================================================== */
+      function toDateStr(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function parseDateStr(str) {
+        const [y, m, d] = str.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function getMinLeadTime() {
+        return new Date(Date.now() + MAELLE_CONFIG.minLeadHours * 60 * 60 * 1000);
+      }
+
+      function getAvailableSlotsForDate(dateStr) {
+        const minDt = getMinLeadTime();
+        const base = parseDateStr(dateStr);
+        return MAELLE_CONFIG.daytimeSlots.map((slot) => {
+          const slotStart = new Date(base.getFullYear(), base.getMonth(), base.getDate(), slot.startHour, 0, 0);
+          return { ...slot, available: slotStart.getTime() >= minDt.getTime() };
+        });
+      }
+
+      function isDateAvailable(dateStr) {
+        return getAvailableSlotsForDate(dateStr).some((s) => s.available);
+      }
+
+      function ensureValidScheduleSelection() {
+        if (!state.selectedDateStr || !isDateAvailable(state.selectedDateStr)) {
+          const cursor = new Date();
+          cursor.setHours(0, 0, 0, 0);
+          for (let i = 0; i < 60; i++) {
+            const candidate = toDateStr(cursor);
+            if (isDateAvailable(candidate)) {
+              state.selectedDateStr = candidate;
+              break;
+            }
+            cursor.setDate(cursor.getDate() + 1);
+          }
+          state.selectedSlotId = '';
+        }
+        const slots = getAvailableSlotsForDate(state.selectedDateStr);
+        const currentOk = slots.some((s) => s.id === state.selectedSlotId && s.available);
+        if (!currentOk) {
+          const first = slots.find((s) => s.available);
+          state.selectedSlotId = first ? first.id : '';
+        }
+      }
+
+      function updateLiveClock() {
+        const now = new Date();
+        const formatted = now.toLocaleString('es-AR', {
+          day: '2-digit',
+          month: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+        document.getElementById('calLiveClock').textContent = `Actualizado ${formatted} hs`;
+      }
+
+      function renderCalendar() {
+        updateLiveClock();
+        ensureValidScheduleSelection();
+
+        const today = new Date();
+        const viewDate = new Date(today.getFullYear(), today.getMonth() + state.viewMonthOffset, 1);
+        const year = viewDate.getFullYear();
+        const month = viewDate.getMonth();
+
+        document.getElementById('calMonthLabel').textContent =
+          viewDate.toLocaleDateString('es-AR', { month: 'long', year: 'numeric' });
+        document.getElementById('calPrevMonth').disabled = state.viewMonthOffset <= 0;
+        document.getElementById('calNextMonth').disabled = state.viewMonthOffset >= 4;
+
+        const firstWeekday = (viewDate.getDay() + 6) % 7; // Lunes = 0
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const grid = document.getElementById('calDaysGrid');
+        let html = '';
+
+        for (let i = 0; i < firstWeekday; i++) {
+          html += '<span class="cal-day empty" aria-hidden="true"></span>';
+        }
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dStr = toDateStr(new Date(year, month, day));
+          const avail = isDateAvailable(dStr);
+          const selected = dStr === state.selectedDateStr;
+          html += `<button type="button" class="cal-day${selected ? ' selected' : ''}" data-cal-date="${dStr}" ${avail ? '' : 'disabled'}>${day}</button>`;
+        }
+        grid.innerHTML = html;
+
+        grid.querySelectorAll('[data-cal-date]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedDateStr = btn.getAttribute('data-cal-date');
+            const availSlots = getAvailableSlotsForDate(state.selectedDateStr);
+            const first = availSlots.find((s) => s.available);
+            state.selectedSlotId = first ? first.id : '';
+            document.getElementById('scheduleError').style.display = 'none';
+            renderCalendar();
+          });
+        });
+
+        const slotsGrid = document.getElementById('timeSlotsGrid');
+        const slots = getAvailableSlotsForDate(state.selectedDateStr);
+        slotsGrid.innerHTML = slots.map((slot) => `
+          <button type="button" class="slot-chip${state.selectedSlotId === slot.id ? ' selected' : ''}" data-slot-id="${slot.id}" ${slot.available ? '' : 'disabled'}>
+            ${slot.label}
+          </button>
+        `).join('');
+
+        slotsGrid.querySelectorAll('[data-slot-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedSlotId = btn.getAttribute('data-slot-id');
+            document.getElementById('scheduleError').style.display = 'none';
+            renderCalendar();
+          });
+        });
+      }
+
+      /* =====================================================================
+         DRAWERS Y MODALES
+      ===================================================================== */
+      function openCart() {
+        renderCart();
+        renderCalendar();
+        document.getElementById('cartBackdrop').classList.add('open');
+        document.getElementById('cartDrawer').classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCart() {
+        document.getElementById('cartBackdrop').classList.remove('open');
+        document.getElementById('cartDrawer').classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeAllModals() {
+        document.querySelectorAll('.modal-overlay.open').forEach((m) => m.classList.remove('open'));
+        document.getElementById('confirmOverlay').classList.remove('open');
+        document.getElementById('mobileMenu').classList.remove('open');
+        document.getElementById('mobileBackdrop').classList.remove('open');
+        if (!document.getElementById('cartDrawer').classList.contains('open')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      /* =====================================================================
+         ANIMACIÓN DE ESTRELLAS AL CONFIRMAR PEDIDO
+      ===================================================================== */
+      function spawnStarCelebration() {
+        const layer = document.getElementById('starBurstLayer');
+        layer.innerHTML = '';
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) return;
+
+        for (let i = 0; i < 28; i++) {
+          const span = document.createElement('span');
+          span.className = 'burst-star';
+          span.style.left = `${Math.random() * 96}%`;
+          span.style.top = `${45 + Math.random() * 48}%`;
+          span.style.animationDelay = `${Math.random() * 0.9}s`;
+          span.style.animationDuration = `${2.0 + Math.random() * 1.4}s`;
+          span.style.color = i % 2 === 0 ? '#DFBE82' : '#F7E6D3';
+          const sz = 12 + Math.floor(Math.random() * 18);
+          span.style.width = `${sz}px`;
+          span.style.height = `${sz}px`;
+          span.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" width="100%" height="100%"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg>';
+          layer.appendChild(span);
+        }
+      }
+
+      /* =====================================================================
+         VALIDACIÓN Y CONFIRMACIÓN DE PEDIDO (WHATSAPP)
+      ===================================================================== */
+      function confirmOrder() {
+        if (state.cart.length === 0) return;
+
+        let valid = true;
+        const setInvalid = (fieldId, condition) => {
+          const el = document.getElementById(fieldId);
+          if (!el) return;
+          el.classList.toggle('invalid', condition);
+          if (condition) valid = false;
+        };
+
+        const name = document.getElementById('custName').value.trim();
+        const phone = document.getElementById('custPhone').value.trim();
+        const email = document.getElementById('custEmail').value.trim();
+        const zone = document.getElementById('custZone').value;
+        const address = document.getElementById('custAddress').value.trim();
+        const notes = document.getElementById('custNotes').value.trim();
+
+        setInvalid('fieldName', name.length < 2);
+        setInvalid('fieldPhone', phone.replace(/\D/g, '').length < 7);
+        setInvalid('fieldEmail', Boolean(email) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+        if (state.deliveryMode === 'envio') {
+          setInvalid('fieldAddress', address.length < 5);
+        } else {
+          setInvalid('fieldAddress', false);
+        }
+
+        const scheduleOk = Boolean(state.selectedDateStr && state.selectedSlotId && isDateAvailable(state.selectedDateStr));
+        document.getElementById('scheduleError').style.display = scheduleOk ? 'none' : 'block';
+        if (!scheduleOk) valid = false;
+
+        if (!valid) {
+          showToast('Revisá los campos obligatorios para confirmar.');
+          return;
+        }
+
+        const code = 'MAE-' + String(1000 + Math.floor(Math.random() * 9000));
+        const slotObj = MAELLE_CONFIG.daytimeSlots.find((s) => s.id === state.selectedSlotId);
+        const slotLabel = slotObj ? slotObj.label : state.selectedSlotId;
+        const niceDate = parseDateStr(state.selectedDateStr).toLocaleDateString('es-AR', {
+          weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+        });
+
+        const itemLines = state.cart.map((item) => {
+          const p = PRODUCTS.find((pr) => pr.id === item.id);
+          return `• ${item.qty}x ${p.name} (${formatPrice(p.price * item.qty)})`;
+        });
+        const total = getCartTotal();
+        const modeLabel = state.deliveryMode === 'envio'
+          ? `Envío a domicilio (${zone}) — ${address}`
+          : 'Retiro por taller (dirección a coordinar)';
+
+        const waLines = [
+          `Hola *Maelle — Pastelería de Autor*!`,
+          `Quisiera confirmar mi pedido *${code}*:`,
+          ``,
+          `*Productos:*`,
+          ...itemLines,
+          ``,
+          `*Subtotal productos:* ${formatPrice(total)}`,
+          `*Fecha:* ${niceDate}`,
+          `*Franja diurna:* ${slotLabel} hs`,
+          `*Modalidad:* ${modeLabel}`,
+          `*Medio de pago:* ${state.paymentMethod}`,
+          ``,
+          `*Datos del cliente:*`,
+          `Nombre: ${name}`,
+          `Tel: ${phone}`,
+          email ? `Email: ${email}` : null,
+          notes ? `Notas / Dedicatoria: ${notes}` : null
+        ].filter(Boolean).join('\n');
+
+        const waUrl = `https://wa.me/${MAELLE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waLines)}`;
+
+        document.getElementById('confirmCode').textContent = code;
+        document.getElementById('confirmSummary').innerHTML = `
+          <div><strong>Cliente:</strong> ${escapeHtml(name)} (${escapeHtml(phone)})</div>
+          <div><strong>Fecha:</strong> ${escapeHtml(niceDate)} · ${escapeHtml(slotLabel)} hs</div>
+          <div><strong>Entrega:</strong> ${escapeHtml(modeLabel)}</div>
+          <div><strong>Pago:</strong> ${escapeHtml(state.paymentMethod)}</div>
+          <hr style="border:0;border-top:1px solid rgba(200,157,84,0.35);margin:10px 0;">
+          <div>${itemLines.map((l) => escapeHtml(l)).join('<br>')}</div>
+          <div style="margin-top:8px;"><strong>Subtotal productos: ${formatPrice(total)}</strong></div>
+        `;
+        document.getElementById('confirmWaLink').href = waUrl;
+
+        closeCart();
+        document.getElementById('confirmOverlay').classList.add('open');
+        document.body.style.overflow = 'hidden';
+        spawnStarCelebration();
+
+        // Limpiar carrito después de confirmar
+        state.cart = [];
+        saveCart();
+        updateCartBadges(false);
+        renderCart();
+      }
+
+      function escapeHtml(text) {
+        return String(text)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* =====================================================================
+         INICIALIZACIÓN DE EVENTOS
+      ===================================================================== */
+      function initEvents() {
+        document.getElementById('yearNow').textContent = String(new Date().getFullYear());
+
+        document.getElementById('catalogSearch').addEventListener('input', (e) => {
+          state.search = e.target.value;
+          renderProducts();
+        });
+
+        document.querySelectorAll('[data-open-cart]').forEach((btn) => {
+          btn.addEventListener('click', openCart);
+        });
+        document.getElementById('closeCartDrawer').addEventListener('click', closeCart);
+        document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+        document.getElementById('btnGoCatalog').addEventListener('click', closeCart);
+
+        document.getElementById('btnClearCart').addEventListener('click', () => {
+          state.cart = [];
+          saveCart();
+          updateCartBadges(false);
+          renderCart();
+          showToast('Carrito vaciado.');
+        });
+
+        document.getElementById('calPrevMonth').addEventListener('click', () => {
+          if (state.viewMonthOffset > 0) {
+            state.viewMonthOffset -= 1;
+            renderCalendar();
+          }
+        });
+        document.getElementById('calNextMonth').addEventListener('click', () => {
+          if (state.viewMonthOffset < 4) {
+            state.viewMonthOffset += 1;
+            renderCalendar();
+          }
+        });
+
+        document.querySelectorAll('.toggle-btn[data-mode]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.deliveryMode = btn.getAttribute('data-mode');
+            document.querySelectorAll('.toggle-btn[data-mode]').forEach((b) =>
+              b.classList.toggle('active', b === btn)
+            );
+            document.getElementById('deliveryAddressFields').style.display =
+              state.deliveryMode === 'envio' ? 'grid' : 'none';
+            renderCart();
+          });
+        });
+
+        document.querySelectorAll('#paymentOptions .payment-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const radio = card.querySelector('input[type="radio"]');
+            if (!radio) return;
+            radio.checked = true;
+            state.paymentMethod = radio.value;
+            document.querySelectorAll('#paymentOptions .payment-card').forEach((c) =>
+              c.classList.toggle('selected', c === card)
+            );
+          });
+        });
+
+        document.getElementById('btnConfirmOrder').addEventListener('click', confirmOrder);
+        document.getElementById('btnCloseConfirm').addEventListener('click', closeAllModals);
+
+        // Mobile menu
+        document.getElementById('openMobileMenu').addEventListener('click', () => {
+          document.getElementById('mobileMenu').classList.add('open');
+          document.getElementById('mobileBackdrop').classList.add('open');
+          document.body.style.overflow = 'hidden';
+        });
+        document.getElementById('closeMobileMenu').addEventListener('click', closeAllModals);
+        document.getElementById('mobileBackdrop').addEventListener('click', closeAllModals);
+        document.querySelectorAll('[data-close-mobile]').forEach((el) => {
+          el.addEventListener('click', closeAllModals);
+        });
+
+        // Modals
+        document.getElementById('btnOpenEventsCatalog').addEventListener('click', () => openModal('modalEventsCatalog'));
+        document.getElementById('btnPrintEventsCatalog').addEventListener('click', () => window.print());
+
+        document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => openModal(btn.getAttribute('data-open-modal')));
+        });
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', closeAllModals);
+        });
+        document.querySelectorAll('.modal-overlay').forEach((overlay) => {
+          overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeAllModals();
+          });
+        });
+
+        // Copy corporate email
+        document.getElementById('btnCopyEmail').addEventListener('click', () => {
+          const email = MAELLE_CONFIG.corporateEmail;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(
+              () => showToast('Correo copiado al portapapeles.'),
+              () => showToast(email)
+            );
+          } else {
+            showToast(email);
+          }
+        });
+
+        // Corporate form submission
+        let corpChannel = 'whatsapp';
+        document.querySelectorAll('[data-corp-channel]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            corpChannel = btn.getAttribute('data-corp-channel');
+          });
+        });
+        document.getElementById('corpForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('corpName').value.trim();
+          const company = document.getElementById('corpCompany').value.trim();
+          const email = document.getElementById('corpEmail').value.trim();
+          const people = document.getElementById('corpPeople').value;
+          const service = document.getElementById('corpService').value;
+          const details = document.getElementById('corpDetails').value.trim();
+
+          if (!name || !company || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showToast('Completá nombre, empresa y un correo válido.');
+            return;
+          }
+
+          const msg = [
+            `Hola Maelle empresas, soy ${name} de ${company}.`,
+            `Servicio: ${service}`,
+            `Cantidad estimada: ${people}`,
+            `Correo: ${email}`,
+            details ? `Detalles: ${details}` : null
+          ].filter(Boolean).join('\n');
+
+          if (corpChannel === 'email') {
+            window.location.href = `mailto:${MAELLE_CONFIG.corporateEmail}?subject=${encodeURIComponent('Consulta corporativa - ' + company)}&body=${encodeURIComponent(msg)}`;
+          } else {
+            window.open(`https://wa.me/${MAELLE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+          }
+          showToast('Consulta preparada para enviar.');
+        });
+
+        // Botón de Arrepentimiento form
+        document.getElementById('arrepForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const order = document.getElementById('arrepOrder').value.trim();
+          const contact = document.getElementById('arrepEmail').value.trim();
+          const reason = document.getElementById('arrepReason').value.trim();
+          if (!order || !contact) {
+            showToast('Ingresá tu código de pedido y tu contacto.');
+            return;
+          }
+          const ticket = 'ARR-' + String(1000 + Math.floor(Math.random() * 9000));
+          const box = document.getElementById('arrepResult');
+          const mailBody = `Solicitud de arrepentimiento (${ticket})\nPedido: ${order}\nContacto: ${contact}\nMotivo: ${reason || 'Sin detallar'}`;
+          box.style.display = 'block';
+          box.innerHTML = `<strong>Trámite registrado: ${ticket}</strong><br>Para agilizar la respuesta inmediata, enviá este comprobante a <a href="mailto:${MAELLE_CONFIG.corporateEmail}?subject=${encodeURIComponent('Arrepentimiento ' + ticket)}&body=${encodeURIComponent(mailBody)}" style="text-decoration:underline;font-weight:600;">${MAELLE_CONFIG.corporateEmail}</a> o <a href="https://wa.me/${MAELLE_CONFIG.whatsappNumber}?text=${encodeURIComponent(mailBody)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600;">WhatsApp</a>.`;
+        });
+
+        // Keyboard Escape closes drawers / modals
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeCart();
+            closeAllModals();
+          }
+        });
+
+        // Sticky bar on scroll past hero
+        const sticky = document.getElementById('stickyBar');
+        const hero = document.querySelector('.hero-frame');
+        const onScroll = () => {
+          const threshold = hero ? hero.offsetHeight - 120 : 520;
+          const show = window.scrollY > threshold;
+          sticky.classList.toggle('visible', show);
+          sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Scroll reveal animations with safe fallback
+        const reveals = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+          reveals.forEach((el) => observer.observe(el));
+        } else {
+          reveals.forEach((el) => el.classList.add('in-view'));
+        }
+
+        // Actualiza reloj del calendario cada 30 segundos en tiempo real
+        setInterval(() => {
+          if (document.getElementById('cartDrawer').classList.contains('open')) {
+            renderCalendar();
+          }
+        }, 30000);
+      }
+
+      /* Bootstrap */
+      applyOptionalPngLogos();
+      initHeroStars();
+      renderFilterPills();
+      renderProducts();
+      updateCartBadges(false);
+      renderCart();
+      initEvents();
+    })();
+  </script>
+</body>
+</html>
